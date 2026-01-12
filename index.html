@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小明的个人主页</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+        }
+        .avatar {
+            margin: 20px 0;
+            text-align: center;
+        }
+        .avatar img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #3498db;
+            margin-bottom: 10px;
+        }
+        .upload-btn {
+            background-color: #3498db;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .upload-btn:hover {
+            background-color: #2980b9;
+        }
+        #photo-upload {
+            display: none;
+        }
+        ul, ol {
+            padding-left: 20px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        form {
+            margin-top: 20px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0 15px 0;
+            border: 1px solid #ddd;
+            box-sizing: border-box;
+        }
+        textarea {
+            height: 100px;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+    <h1>欢迎来到小明的个人主页</h1>
+    
+    <h2>关于我</h2>
+    <div class="avatar">
+        <img id="avatar-img" src="" alt="我的照片" style="display: none;">
+        <div id="default-avatar" style="font-size: 80px;">👴</div>
+        <input type="file" id="photo-upload" accept="image/*">
+        <button class="upload-btn" onclick="document.getElementById('photo-upload').click()">上传照片</button>
+    </div>
+    <p>大家好！我叫小明，今年20岁，是一名计算机专业的大学生。</p>
+    <p>我喜欢编程、阅读和打篮球。我的座右铭是："学无止境，每天进步一点点。"</p>
+    
+    <h2>我的技能</h2>
+    <ul>
+        <li>HTML 网页制作</li>
+        <li>Python 编程</li>
+        <li>Office 办公软件</li>
+        <li>摄影与修图</li>
+    </ul>
+    
+    <h2>我的学习计划</h2>
+    <ol>
+        <li>学习 HTML 基础</li>
+        <li>学习 CSS 样式</li>
+        <li>学习 JavaScript 交互</li>
+        <li>完成一个完整的网站项目</li>
+    </ol>
+    
+    <h2>我喜欢的网站</h2>
+    <p>以下是一些我经常访问的网站：</p>
+    <ul>
+        <li><a href="https://www.baidu.com">百度 - 搜索引擎</a></li>
+        <li><a href="https://www.bilibili.com">哔哩哔哩 - 学习视频</a></li>
+        <li><a href="https://github.com">GitHub - 代码托管</a></li>
+    </ul>
+    
+    <h2>联系我</h2>
+    <table>
+        <tr>
+            <th>联系方式</th>
+            <th>内容</th>
+        </tr>
+        <tr>
+            <td>邮箱</td>
+            <td>xiaoming@example.com</td>
+        </tr>
+        <tr>
+            <td>电话</td>
+            <td>138-0000-0000</td>
+        </tr>
+        <tr>
+            <td>地址</td>
+            <td>中国北京市</td>
+        </tr>
+    </table>
+    
+    <h2>给我留言</h2>
+    <form>
+        <div>
+            <label for="name">你的名字：</label><br>
+            <input type="text" id="name" name="name">
+        </div>
+        <div>
+            <label for="email">你的邮箱：</label><br>
+            <input type="email" id="email" name="email">
+        </div>
+        <div>
+            <label for="message">留言内容：</label><br>
+            <textarea id="message" name="message"></textarea>
+        </div>
+        <button type="submit">提交留言</button>
+    </form>
+    
+    <footer>
+        <p>版权所有 © 2025 小明 | 最后更新：2025年1月</p>
+    </footer>
+
+    <script>
+        // 照片上传功能
+        const photoUpload = document.getElementById('photo-upload');
+        const avatarImg = document.getElementById('avatar-img');
+        const defaultAvatar = document.getElementById('default-avatar');
+        
+        photoUpload.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                // 检查文件类型是否为图片
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(event) {
+                        // 显示上传的图片
+                        avatarImg.src = event.target.result;
+                        avatarImg.style.display = 'block';
+                        // 隐藏默认头像
+                        defaultAvatar.style.display = 'none';
+                    };
+                    
+                    reader.readAsDataURL(file);
+                } else {
+                    alert('请选择图片文件！');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
